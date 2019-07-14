@@ -1,5 +1,5 @@
 
-![Prox Wiki Konzept](/images/prox_wiki_konzept.png)
+![Prox Wiki Konzept](images/prox_wiki_konzept.png)
 
 ## Service Wiki (öffentlich)
 In den Wikis für jeden Service wird der aktuelle Stand der Implementierung des jeweiligen Services beschrieben. Jedes Team ergänzt/ändert das Wiki, während es neue Funktionen implementiert.
