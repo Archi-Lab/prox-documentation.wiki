@@ -2,31 +2,65 @@ Keycloak ist eine OpenSource Lösung zur Benutzer- und Rechteverwaltung. Keycloa
 In diesem Projekt wird Keycloak verwendet, um sicherzustellen, dass nur berechtigte Personen Projekte in Prox bearbeiten können.
 
 # Funktion
-Das folgende Diagramm zeigt den Ablauf bei der Anmeldung und dem bearbeiten eines Projektes.
+Das folgende Diagramm zeigt den Ablauf bei der Anmeldung und dem bearbeiten eines Projektes. Das Diagramm ist etwas vereinfacht und zeigt nicht jede Kommunikation zwischen den Microservices und Keycloak, diese sind unter anderem auch vom verwendeten Authentication Flow abhängig.   
 
 ![Keycloak](images/prox_keycloak_flow.jpg)
    
-Zu Beginn klickt der Benutzer auf den Login Button im Menü von Prox. Der Login-Prozess wird nicht vom Frontend selbst durchgeführt, sondern leitet den Benutzer auf die Login-Seite von Keycloak weiter. Dort gibt der Benutzer seine Anmeldedaten ein. Nachdem diese von Keycloak überprüft wurden, werde zwei Token erstellt. Das Identity Token beinhaltet Informationen zum angemeldeten Benutzer wie z. B. Name, Benutzername, E-Mail und die zugehörigen Gruppen. Dieses Token hat nur eine begrenzte Gültigkeit von standardmäßig 5 Minuten. Durch das zweite Token, das Refresh Token, kann durch das Frontend nach Ablauf des Identity Tokens ein neues Identity Token bei Keycloak angefragt werden, ohne das der Benutzer sich anmelden muss.   
+Zu Beginn klickt der Benutzer auf den Login Button im Menü von Prox. Der Login-Prozess wird nicht vom Frontend selbst durchgeführt, sondern leitet den Benutzer auf die Login-Seite von Keycloak weiter. Dort gibt der Benutzer seine Anmeldedaten ein. Nachdem diese von Keycloak überprüft wurden, werde drei Token erstellt.   
+Das Identity Token beinhaltet Informationen zum angemeldeten Benutzer wie z. B. Name, Benutzername, E-Mail und die zugehörigen Gruppen. Das Access Token enthällt die Berechtigungen des Benutzer. Diese Token haben nur eine begrenzte Gültigkeit von standardmäßig 5 Minuten. Durch das dritte Token, das Refresh Token, kann durch das Frontend nach Ablauf neue Identity und Access Token bei Keycloak angefragt werden, ohne das der Benutzer sich erneut anmelden muss.    
 Nachdem sich der Benutzer mit gültigen Daten eingeloggt hat, wird er von Keycloak wieder zu Prox weitergeleitet und das Frontend speichert die Token im Cache. Zusätzlich wird der Benutzer im Menü als eingeloggt angezeigt.   
 Nun ist der Benutzer in der Lage, auch Aktionen auszuführen, die nur für bestimmte Gruppen möglich sind. Durch die Informationen im Identity Token, kann das Frontend bestimmen welche Aktion der Benutzer ausführen darf und zeigt die entsprechenden Buttons an. Zusätzlich werden im Backend (Project-Service) alle Put und Post Request überprüft, um auch dort die Autorisierung zu validieren. Dazu ist es notwendig, dass das Frontend bei jeder Anfrage das Identity Token im HTTP Header mitschickt, als 'bearer token'. Dadurch kann das Backend die Autorisierung prüfen und die entsprechende Aktion ausführen. 
 
 # Konfiguration
-## Realm & Clients
-1) Realm anlegen über 'Add realm' und Namen eingeben.
-2) Clients anelegen
-2.1) Frontend: "prox-web-client"   
+Zur Konfiguration von Keycloak sind einige Schritte durchzuführen. Die ersten drei Schritte sind nur einmalig bei der Einrichtung von Keycloak durchzuführen und wurden im Rahmen des GPs schon erledigt. Diese werden aber der Vollständigkeit halber ebenfalls beschrieben, um eine Begründung für die getroffenen Einstellungen zu geben. 
 
+## 1) Realm anelgegen
+Nach der Anmeldung bei Keycloak, kann der Administrator links oben über den Button 'Add realm' den 'Prox' Realm anlegen. Realms stellen eine Gruppe von Benutzern, Clients und deren zugehörigen Rechten dar. Um Single Sign On zu ermöglichen, müssen Coalbase und Prox den gleichen Realm verwenden.   
+   
+## 2) Clients anelegen
+Anschließend müssen die einzelnen Clients angelegt werden. Dabei handelt es sich um die einzelnen Services, die Keycloak zur Authentifizierung verwenden. Im Fall von Prox sind das die Services 'Web-Client' und 'Project-Service'.
+
+### 2.1) Frontend: "prox-web-client"   
+Der Web Client ist dafür zuständig, den Benutzer der Login Seite von Keycloak weiterzuleiten und anschließend die erhaltenen Token zu speichern.
+   
 ![Keycloak Client: Web Client](images/prox_keycloak_web_client.PNG)
+
+**Client-ID:**  
+Identifikation des Clients. Sollte nicht verändert werden, da diese auch im Code hinterlegt ist.
+   
+**Name:**   
+Optionaler Anzeigename in Keycloak. Kann beliebig verändert werden.
+
+**Access Type:**   
+Jeder kann das Frontend verwenden und sollte die Möglichkeit haben, zur Login Seite weitergeleitet zu werden. Die Verwendung eines Client Secrets ist nicht sinvoll, da der Quellcode des Frontendes für jeden Besucher der Webseite einstehbar ist.
+
+**Standard Flow:**   
+Bei der Verwendung dieses Flows kann der Benutzer vom Frontend an Keycloak zum Login weitergeleitet werden. Nach dem Login wird der Benutzer zum Frontend zurückgeleitet. Zusätzlich erhält des Frontend einen Code, mit dem es bei Keycloak die Tokens anfragen kann. Dieser Code hat eine sehr kurze Gültigkeit.
+
+**Implicit Flow:**   
+Der Implicit Flow ist sehr änhlich zum Standard Flow. Der Unterschied liegt darin, dass nachdem den Benutzer von Keycloak zurück zu Prox weitergeleitet wird, kein zusätzlicher Code verwendet wird, sondern das Frontend die Tokens direkt erhält. Dies hat den Vorteil, dass eine weitere Anfrage bei Keycloak eingespart werden kann. Während des GPs gab es einige Unklarheiten, ob dieser Flow verwendet werden soll. Abschließend ist die Empfehlung aber, darauf zu verzichten, da einige Sicherheitsprobleme bestehen und Keycloak von der Verwendung abrät.  
+
+   
+Quellen:   
+[Keycloak Doku - Implicit Flow](https://www.keycloak.org/docs/latest/server_admin/index.html#sso-protocols)   
+[RFC 6819](https://tools.ietf.org/html/rfc6819)      
+[OAuth 2.0 for Browser-Based Apps draft-parecki-oauth-browser-based-apps-02](https://tools.ietf.org/html/draft-parecki-oauth-browser-based-apps-02#section-9.8)   
+   
+**Valid Redirect URIs:**
+Dabei handelt es sich um die URIs, zu denen der Benutzer nach dem Login weitergeleitet werden darf. Bei der Weiterleitung von der Prox Webseite zu Keycloak wird Keycloak eine URI übergeben, auf die nach dem Login weitergeleitet werden soll. Dadurch wird verhindert, dass durch eine Manipulation der URI auf einer anderen Webseite landet und diese in Besitz des Tokens kommen kann.
+
+**Web Origins:**      
+Dabei handelt es sich um die Adressen, von denen zur Keycloak Loginseite weitergeleitet werden darf. Diese sollten gesetzt werden, um keinen CORS Fehler zu erhalten.
 
 2.2) Backend: "prox-project-service"   
 
 ![Keycloak Client: Project-Service](images/prox_keycloak_project_service.PNG)
 
 
-## Benutzergruppen
+## 3) Benutzergruppen
 
 ![Keycloak: Roles](images/prox_keycloak_roleMapping.PNG)
 
 
-## Benutzer anlegen
+## 4) Benutzer anlegen
 ![Keycloak: User](images/prox_keycloak_dozent.PNG)
