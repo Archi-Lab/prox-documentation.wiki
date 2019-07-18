@@ -52,15 +52,20 @@ Dabei handelt es sich um die URIs, zu denen der Benutzer nach dem Login weiterge
 **Web Origins:**      
 Dabei handelt es sich um die Adressen, von denen zur Keycloak Loginseite weitergeleitet werden darf. Diese sollten gesetzt werden, um keinen CORS Fehler zu erhalten.
 
-2.2) Backend: "prox-project-service"   
+### 2.2) Backend: "prox-project-service"   
+Bei dem zweiten Client handelt es sich um den Project-Service. 
 
 ![Keycloak Client: Project-Service](images/prox_keycloak_project_service.PNG)
 
+**Access Type:**   
+'bearer-only' bedeutet, dass der Project-Service selbst keine Token anfragen kann, sondern diese bei jedem HTTP Request im Header als 'bearer-token' übergeben bekommen muss. Diese kann er dann aus der Anfrage entnehmen und von Keycloak validieren lassen.
+ 
+## 3) Rolle anlegen
+Im nächsten Schritt wird die Rolle 'Dozent' angelegt. Dabei ist es wichtig, den Namen 'Dozent' zu verwenden, da dieser auch im Code verwendet wird. Anschließend sollte die Option 'Composite Roles' aktiviert und mit der Client Rolle 'view-profile' verküpft werden. Die Rolle 'view-profile' ist notwendig, damit im Identity Token Informationen zum Benutzer mitgeschickt werden. Dadurch muss den einzelnen Benutzern nur die Rolle 'Dozent' verliehen werden und diese erhalten automatisch die Berechtigung das eigene Profil abzufragen.   
 
-## 3) Benutzergruppen
-
-![Keycloak: Roles](images/prox_keycloak_roleMapping.PNG)
+![Keycloak: Roles](images/prox_keycloak_dozent.PNG)
 
 
 ## 4) Benutzer anlegen
-![Keycloak: User](images/prox_keycloak_dozent.PNG)
+Im letzten Schritt werden die einzelnen Benutzer mit Namen, E-Mail, etc. angelegt. Wichtig ist es, dem Benutzer die Rolle 'Dozent' zuzuweisen.
+![Keycloak: User](images/prox_keycloak_roleMapping.PNG)
