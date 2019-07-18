@@ -15,7 +15,7 @@ Nun ist der Benutzer in der Lage, auch Aktionen auszuführen, die nur für besti
 2) Clients anelegen
 2.1) Frontend: "prox-web-client"   
 
-![Keycloak Client: Web Client](images/prox_keycloak_web_client.png)
+![Keycloak Client: Web Client](images/prox_keycloak_web_client.PNG)
 
 2.2) Backend: "prox-project-service"   
 
