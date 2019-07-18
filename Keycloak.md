@@ -14,9 +14,13 @@ Nun ist der Benutzer in der Lage, auch Aktionen auszuführen, die nur für besti
 ## Realm & Clients
 1) Realm anlegen über 'Add realm' und Namen eingeben.
 2) Clients anelegen
-2.1) Frontend: "prox-web-client"
+2.1) Frontend: "prox-web-client"   
+![Keycloak](images/prox_keycloak_web_client.jpg)
+2.2) Backend: "prox-project-service"   
+![Keycloak](images/prox_keycloak_project_service.jpg)
 
 ## Benutzergruppen
+![Keycloak](images/prox_keycloak_roleMapping.jpg)
 
 ## Benutzer anlegen
-
+![Keycloak](images/prox_keycloak_dozent.jpg)
