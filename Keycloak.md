@@ -35,13 +35,13 @@ Optionaler Anzeigename in Keycloak. Kann beliebig verändert werden.
 Jeder kann das Frontend verwenden und sollte die Möglichkeit haben, zur Login Seite weitergeleitet zu werden. Die Verwendung eines _Client Secrets_ ist nicht sinnvoll, da der Quellcode des Frontendes für jeden Besucher der Webseite einsehbar ist.
 
 **Standard Flow:**   
-Bei der Verwendung dieses Flows kann der Benutzer vom Frontend an Keycloak zum Login weitergeleitet werden. Nach dem Login wird der Benutzer zum Frontend zurückgeleitet. Zusätzlich erhält des Frontend einen Code, mit dem es bei Keycloak die Tokens anfragen kann. Dieser Code hat eine sehr kurze Gültigkeit.
+Bei der Verwendung dieses Flows kann der Benutzer vom Frontend an Keycloak zum Login weitergeleitet werden. Nach dem Login wird der Benutzer zum Frontend zurückgeleitet. Zusätzlich erhält des Frontend einen Code, mit dem es bei Keycloak die Tokens (Identity, Access, Refresh) anfragen kann. Dieser Code hat eine sehr kurze Gültigkeit.
 
 **Implicit Flow:**   
-Der Implicit Flow ist sehr änhlich zum Standard Flow. Der Unterschied liegt darin, dass nachdem den Benutzer von Keycloak zurück zu Prox weitergeleitet wird, kein zusätzlicher Code verwendet wird, sondern das Frontend die Tokens direkt erhält. Dies hat den Vorteil, dass eine weitere Anfrage bei Keycloak eingespart werden kann. Während des GPs gab es einige Unklarheiten, ob dieser Flow verwendet werden soll. Abschließend ist die Empfehlung aber, darauf zu verzichten, da einige Sicherheitsprobleme bestehen und Keycloak von der Verwendung abrät.  
+Der Implicit Flow ist sehr ähnlich zum Standard Flow. Der Unterschied liegt darin, dass nachdem der Benutzer von Keycloak zurück zu Prox weitergeleitet wird, kein zusätzlicher Code verwendet wird, sondern das Frontend die Tokens direkt über die URI erhält. Dies hat den Vorteil, dass eine weitere Anfrage bei Keycloak eingespart werden kann. Während des GPs gab es einige Unklarheiten, ob dieser Flow verwendet werden soll oder nicht. Abschließend ist die Empfehlung aber, darauf zu verzichten, da einige Sicherheitsprobleme bestehen und Keycloak von der Verwendung abrät. 
 
    
-Quellen:   
+Hier einige Quellen, die die Probleme beschreiben:   
 [Keycloak Doku - Implicit Flow](https://www.keycloak.org/docs/latest/server_admin/index.html#sso-protocols)   
 [RFC 6819](https://tools.ietf.org/html/rfc6819)      
 [OAuth 2.0 for Browser-Based Apps draft-parecki-oauth-browser-based-apps-02](https://tools.ietf.org/html/draft-parecki-oauth-browser-based-apps-02#section-9.8)   
@@ -58,14 +58,14 @@ Bei dem zweiten Client handelt es sich um den Project-Service.
 ![Keycloak Client: Project-Service](images/prox_keycloak_project_service.PNG)
 
 **Access Type:**   
-'bearer-only' bedeutet, dass der Project-Service selbst keine Token anfragen kann, sondern diese bei jedem HTTP Request im Header als 'bearer-token' übergeben bekommen muss. Diese kann er dann aus der Anfrage entnehmen und von Keycloak validieren lassen.
+_bearer-only_ bedeutet, dass der Project-Service selbst keine Token anfragen kann, sondern diese bei jedem HTTP Request im Header als _bearer-token_ übergeben bekommen muss. Diese kann er dann aus der Anfrage entnehmen und von Keycloak validieren lassen.
  
 ## 3) Rolle anlegen
-Im nächsten Schritt wird die Rolle 'Dozent' angelegt. Dabei ist es wichtig, den Namen 'Dozent' zu verwenden, da dieser auch im Code verwendet wird. Anschließend sollte die Option 'Composite Roles' aktiviert und mit der Client Rolle 'view-profile' verküpft werden. Die Rolle 'view-profile' ist notwendig, damit im Identity Token Informationen zum Benutzer mitgeschickt werden. Dadurch muss den einzelnen Benutzern nur die Rolle 'Dozent' verliehen werden und diese erhalten automatisch die Berechtigung das eigene Profil abzufragen.   
+Im nächsten Schritt wird die Rolle _Dozent_ angelegt. Dabei ist es wichtig, den Namen _Dozent_ zu verwenden, da dieser auch im Code verwendet wird. Anschließend sollte die Option _Composite Roles_ aktiviert und mit der Client Rolle _view-profile_ verküpft werden. Die Rolle _view-profile_ ist notwendig, damit im Identity Token Informationen zum Benutzer mitgeschickt werden. Durch die Verknüpfung muss den einzelnen Benutzern nur die Rolle _Dozent_ verliehen werden und diese erhalten automatisch die Berechtigung das eigene Profil abzufragen.   
 
 ![Keycloak: Roles](images/prox_keycloak_dozent.PNG)
 
 
 ## 4) Benutzer anlegen
-Im letzten Schritt werden die einzelnen Benutzer mit Namen, E-Mail, etc. angelegt. Wichtig ist es, dem Benutzer die Rolle 'Dozent' zuzuweisen.
+Im letzten Schritt werden die einzelnen Benutzer mit Namen, E-Mail, etc. angelegt. Wichtig ist es, dem Benutzer die Rolle _Dozent_ zuzuweisen.
 ![Keycloak: User](images/prox_keycloak_roleMapping.PNG)
