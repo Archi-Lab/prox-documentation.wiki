@@ -19,13 +19,13 @@ Nun ist der Benutzer in der Lage, auch Aktionen auszuführen, die nur für besti
 
 2.2) Backend: "prox-project-service"   
 
-![Keycloak Client: Project-Service](images/prox_keycloak_project_service.png)
+![Keycloak Client: Project-Service](images/prox_keycloak_project_service.PNG)
 
 
 ## Benutzergruppen
 
-![Keycloak: Roles](images/prox_keycloak_roleMapping.png)
+![Keycloak: Roles](images/prox_keycloak_roleMapping.PNG)
 
 
 ## Benutzer anlegen
-![Keycloak: User](images/prox_keycloak_dozent.png)
+![Keycloak: User](images/prox_keycloak_dozent.PNG)
