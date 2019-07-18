@@ -3,7 +3,7 @@ In diesem Projekt wird Keycloak dazu verwendet, um sicherzustellen, dass nur ber
 
 # Funktion
 
-![Keycloak](images/prox_keycloak_flow.png)
+![Keycloak](images/prox_keycloak_flow.jpg)
 
 
 # Konfiguration
