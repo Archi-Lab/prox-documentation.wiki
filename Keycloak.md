@@ -1,15 +1,15 @@
-Keycloak ist eine OpenSource Lösung zur Benutzer- und Rechteverwaltung. Keycloak wird als eigener Microservice ausgeführt und bietet die Möglichkeit des Single Sign On. Dabei müssen sich Benutzer nur auf einer Webseite (Prox oder Coalbase) einloggen und sind dann automatisch auf der Anderen auch eingeloggt.   
+Keycloak ist eine OpenSource Lösung zur Benutzer- und Rechteverwaltung. Keycloak wird als eigener Microservice ausgeführt und bietet die Möglichkeit des Single Sign On. Dabei müssen sich Benutzer nur auf einer Webseite (Prox oder Coalbase) einloggen und sind dann automatisch auf der anderen auch eingeloggt.   
 In diesem Projekt wird Keycloak verwendet, um sicherzustellen, dass nur berechtigte Personen Projekte in Prox bearbeiten können.
 
 # Funktion
-Das folgende Diagramm zeigt den Ablauf bei der Anmeldung und dem bearbeiten eines Projektes. Das Diagramm ist etwas vereinfacht und zeigt nicht jede Kommunikation zwischen den Microservices und Keycloak, diese sind unter anderem auch vom verwendeten Authentication Flow abhängig.   
+Das folgende Diagramm zeigt den Ablauf bei der Anmeldung und dem Bearbeiten eines Projektes. Das Diagramm ist etwas vereinfacht und zeigt nicht jede Kommunikation zwischen den Microservices und Keycloak, da diese unter anderem auch vom verwendeten Authentication Flow abhängig sind.   
 
 ![Keycloak](images/prox_keycloak_flow.jpg)
    
-Zu Beginn klickt der Benutzer auf den Login Button im Menü von Prox. Der Login-Prozess wird nicht vom Frontend selbst durchgeführt, sondern leitet den Benutzer auf die Login-Seite von Keycloak weiter. Dort gibt der Benutzer seine Anmeldedaten ein. Nachdem diese von Keycloak überprüft wurden, werde drei Token erstellt.   
-Das Identity Token beinhaltet Informationen zum angemeldeten Benutzer wie z. B. Name, Benutzername, E-Mail und die zugehörigen Gruppen. Das Access Token enthällt die Berechtigungen des Benutzer. Diese Token haben nur eine begrenzte Gültigkeit von standardmäßig 5 Minuten. Durch das dritte Token, das Refresh Token, kann durch das Frontend nach Ablauf neue Identity und Access Token bei Keycloak angefragt werden, ohne das der Benutzer sich erneut anmelden muss.    
+Zu Beginn klickt der Benutzer auf den Login Button im Menü von Prox. Der Login-Prozess wird nicht vom Frontend selbst durchgeführt, sondern leitet den Benutzer auf die Login-Seite von Keycloak weiter. Dort gibt der Benutzer seine Anmeldedaten ein. Nachdem diese von Keycloak überprüft wurden, werden drei Token erstellt.   
+Das Identity Token beinhaltet Informationen zum angemeldeten Benutzer wie z. B. Name, Benutzername, E-Mail und die zugehörigen Gruppen. Das Access Token enthält die Berechtigungen des Benutzers. Diese Token haben nur eine begrenzte Gültigkeit von standardmäßig 5 Minuten. Durch das dritte Token, das Refresh Token, können durch das Frontend nach Ablauf der Token neue Identity und Access Token bei Keycloak angefragt werden, ohne das der Benutzer sich erneut anmelden muss.    
 Nachdem sich der Benutzer mit gültigen Daten eingeloggt hat, wird er von Keycloak wieder zu Prox weitergeleitet und das Frontend speichert die Token im Cache. Zusätzlich wird der Benutzer im Menü als eingeloggt angezeigt.   
-Nun ist der Benutzer in der Lage, auch Aktionen auszuführen, die nur für bestimmte Gruppen möglich sind. Durch die Informationen im Identity Token, kann das Frontend bestimmen welche Aktion der Benutzer ausführen darf und zeigt die entsprechenden Buttons an. Zusätzlich werden im Backend (Project-Service) alle Put und Post Request überprüft, um auch dort die Autorisierung zu validieren. Dazu ist es notwendig, dass das Frontend bei jeder Anfrage das Identity Token im HTTP Header mitschickt, als 'bearer token'. Dadurch kann das Backend die Autorisierung prüfen und die entsprechende Aktion ausführen. 
+Nun ist der Benutzer in der Lage, auch Aktionen auszuführen, die nur für bestimmte Gruppen möglich sind. Durch die Informationen im Identity Token (Benutzerrolle), kann das Frontend bestimmen, welche Aktion der Benutzer ausführen darf und zeigt die entsprechenden Buttons an. Zusätzlich werden im Backend (Project-Service) alle Put und Post Request überprüft, um auch dort die Autorisierung zu validieren. Dazu ist es notwendig, dass das Frontend bei jeder Anfrage das Access Token im HTTP Header als _bearer token_ mitschickt. Dadurch kann das Backend die Autorisierung prüfen und die entsprechende Aktion ausführen. 
 
 # Konfiguration
 Zur Konfiguration von Keycloak sind einige Schritte durchzuführen. Die ersten drei Schritte sind nur einmalig bei der Einrichtung von Keycloak durchzuführen und wurden im Rahmen des GPs schon erledigt. Diese werden aber der Vollständigkeit halber ebenfalls beschrieben, um eine Begründung für die getroffenen Einstellungen zu geben. 
@@ -26,13 +26,13 @@ Der Web Client ist dafür zuständig, den Benutzer der Login Seite von Keycloak 
 ![Keycloak Client: Web Client](images/prox_keycloak_web_client.PNG)
 
 **Client-ID:**  
-Identifikation des Clients. Sollte nicht verändert werden, da diese auch im Code hinterlegt ist.
+Identifikation des Clients. Sollte nicht verändert werden, da diese ID auch im Quellcodes der Services hinterlegt ist.
    
 **Name:**   
 Optionaler Anzeigename in Keycloak. Kann beliebig verändert werden.
 
 **Access Type:**   
-Jeder kann das Frontend verwenden und sollte die Möglichkeit haben, zur Login Seite weitergeleitet zu werden. Die Verwendung eines Client Secrets ist nicht sinvoll, da der Quellcode des Frontendes für jeden Besucher der Webseite einstehbar ist.
+Jeder kann das Frontend verwenden und sollte die Möglichkeit haben, zur Login Seite weitergeleitet zu werden. Die Verwendung eines _Client Secrets_ ist nicht sinnvoll, da der Quellcode des Frontendes für jeden Besucher der Webseite einsehbar ist.
 
 **Standard Flow:**   
 Bei der Verwendung dieses Flows kann der Benutzer vom Frontend an Keycloak zum Login weitergeleitet werden. Nach dem Login wird der Benutzer zum Frontend zurückgeleitet. Zusätzlich erhält des Frontend einen Code, mit dem es bei Keycloak die Tokens anfragen kann. Dieser Code hat eine sehr kurze Gültigkeit.
