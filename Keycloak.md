@@ -20,7 +20,7 @@ Nach der Anmeldung bei Keycloak, kann der Administrator links oben über den But
 ## 2) Clients anelegen
 Anschließend müssen die einzelnen Clients angelegt werden. Dabei handelt es sich um die einzelnen Services, die Keycloak zur Authentifizierung verwenden. Im Fall von Prox sind das die Services 'Web-Client' und 'Project-Service'.
 
-### 2.1) Frontend: "prox-web-client"   
+### 2.1) Client: "prox-web-client"   
 Der Web Client ist dafür zuständig, den Benutzer der Login Seite von Keycloak weiterzuleiten und anschließend die erhaltenen Token zu speichern.
    
 ![Keycloak Client: Web Client](images/prox_keycloak_web_client.PNG)
@@ -52,9 +52,9 @@ Dabei handelt es sich um die URIs, zu denen der Benutzer nach dem Login weiterge
 **Web Origins:**      
 Dabei handelt es sich um die Adressen, von denen zur Keycloak Loginseite weitergeleitet werden darf. Diese sollten gesetzt werden, um keinen CORS Fehler zu erhalten.
 
-### 2.2) Backend: "prox-project-service"   
+### 2.2) Client: "prox-project-service"   
 Bei dem zweiten Client handelt es sich um den Project-Service. 
-
+   
 ![Keycloak Client: Project-Service](images/prox_keycloak_project_service.PNG)
 
 **Access Type:**   
@@ -62,10 +62,11 @@ _bearer-only_ bedeutet, dass der Project-Service selbst keine Token anfragen kan
  
 ## 3) Rolle anlegen
 Im nächsten Schritt wird die Rolle _Dozent_ angelegt. Dabei ist es wichtig, den Namen _Dozent_ zu verwenden, da dieser auch im Code verwendet wird. Anschließend sollte die Option _Composite Roles_ aktiviert und mit der Client Rolle _view-profile_ verküpft werden. Die Rolle _view-profile_ ist notwendig, damit im Identity Token Informationen zum Benutzer mitgeschickt werden. Durch die Verknüpfung muss den einzelnen Benutzern nur die Rolle _Dozent_ verliehen werden und diese erhalten automatisch die Berechtigung das eigene Profil abzufragen.   
-
+   
 ![Keycloak: Roles](images/prox_keycloak_dozent.PNG)
 
 
 ## 4) Benutzer anlegen
-Im letzten Schritt werden die einzelnen Benutzer mit Namen, E-Mail, etc. angelegt. Wichtig ist es, dem Benutzer die Rolle _Dozent_ zuzuweisen.
+Im letzten Schritt werden die einzelnen Benutzer mit Namen, E-Mail, etc. angelegt. Wichtig ist es, dem Benutzer die Rolle _Dozent_ zuzuweisen.   
+   
 ![Keycloak: User](images/prox_keycloak_roleMapping.PNG)
