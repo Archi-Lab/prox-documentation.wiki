@@ -1,1 +1,1 @@
-Welcome to the prox-documentation wiki!
+Dieses Wiki enthält Service-übergreifende Design Entscheidungen des Projekts Prox.
