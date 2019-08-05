@@ -47,15 +47,21 @@ Siehe [web-client](https://github.com/Archi-Lab/prox-web-client/wiki)
 
 Dieser Server ist für die Benutzerverwaltung und Authentifizierung verantwortlich.
 
-Adresse: 
+Admin Login:  https://login.coalbase.io/auth/admin
 
-User Login: 
+Realm Admin Login: https://login.coalbase.io/auth/admin/prox/console
 
-Admin Login: 
+User Login: https://login.coalbase.io/auth/realms/prox/account
 
-## Infrakstruktur
+## Server
+
+### Virtuelle Maschine
 
 Die Services laufen alle auf einer virtuellen Maschine und jeweils innerhalb von Docker Containern.
 
-Der Keycloack Server läuft auf einer seperaten virtuellen Maschine.
+Adresse: fsygs15.inf.fh-koeln.de   port: 22413
+
+### Keycloack
+
+Der Keycloack Server läuft auf einer seperaten virtuellen Maschine und wird von coalbase betrieben.
 

@@ -1,3 +1,5 @@
+Dieses Wiki/Repo ist Teil von dem System [Prox](https://github.com/Archi-Lab/prox-documentation/wiki).
+
 Dieses Wiki enthält Service-übergreifende Design Entscheidungen und Informationen des Projekts Prox.
 
 
@@ -13,4 +15,6 @@ Dieses Wiki enthält Service-übergreifende Design Entscheidungen und Informatio
 | [api-gateway](https://github.com/Archi-Lab/prox-api-gateway) | [api-gateway](https://github.com/Archi-Lab/prox-api-gateway/wiki) |
 | -                                                            | [Dokumentation](https://github.com/Archi-Lab/prox-documentation/wiki) |
 | -                                                            | [Backlog](https://github.com/Archi-Lab/prox-backlog/wiki)    |
+| [prox-hops-backup](https://github.com/Archi-Lab/prox-hops-backup) | -                                                            |
+| [prox-local-setup](https://github.com/Archi-Lab/prox-local-setup) | -                                                            |
 
