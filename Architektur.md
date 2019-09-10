@@ -47,11 +47,11 @@ Siehe [web-client](https://github.com/Archi-Lab/prox-web-client/wiki)
 
 Dieser Server ist für die Benutzerverwaltung und Authentifizierung verantwortlich.
 
-Admin Login:  https://login.coalbase.io/auth/admin
+Admin Login:  https://login.archi-lab.io/auth/admin
 
-Realm Admin Login: https://login.coalbase.io/auth/admin/prox/console
+Realm Admin Login: https://login.archi-lab.io/auth/admin/archilab/console
 
-User Login: https://login.coalbase.io/auth/realms/prox/account
+User Login: https://login.archi-lab.io/auth/realms/archilab/account
 
 ## Server
 
