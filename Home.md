@@ -1,5 +1,5 @@
 # Prox (Project Exchange TH Köln)
-Dieses Wiki/Repo ist Teil von der [Prox-Plattform](https://prox.archi-lab.io).
+Dieses Wiki/Repo ist Teil der [Prox-Plattform](https://prox.archi-lab.io).
 
 Die Prox-Plattform ist als Microservice Architektur mit einem monolithischem Frontend aufgebaut. Entwickelt wurde das Backend mit dem Spring-Stack und das Frontend mit [Angular](https://angular.io/).
 
