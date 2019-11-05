@@ -4,7 +4,7 @@ DIES IST EIN TEST
 
 Vision: 
 
-![Vision](images/prox-konzept.png)
+![Vision](images/prox_konzept.png)
 
 
 
