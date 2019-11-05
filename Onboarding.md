@@ -9,7 +9,7 @@ Insgesamt hat man in dem Projekt mit folgenden Technologien zu tun:
 
 Nachfolgend die Links um sich in diesen Technologie-Stack einzuarbeiten.
 
-**Disclaimer**: Die Videos auf der Lynda-Plattform werden empfohlen, da diese für die Studenten der TH Köln kostenlos sind [siehe hier](https://www.th-koeln.de/hochschule/wichtige-informationen-zu-lynda-und-video2brain_41914.php). 
+**Disclaimer**: Die Videos auf der Lynda-Plattform werden empfohlen, da diese für die Studenten der TH Köln kostenlos sind ([siehe hier](https://www.th-koeln.de/hochschule/wichtige-informationen-zu-lynda-und-video2brain_41914.php)). 
 
 ## Java
 - https://www.tutorialspoint.com/java8/index.htm
