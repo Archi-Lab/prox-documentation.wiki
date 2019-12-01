@@ -66,12 +66,12 @@ git clone https://github.com/Archi-Lab/prox-tag-service.git && cd prox-tag-servi
 ```
 
 ## Wie geht es weiter?
-Es gibt zwei Philosophien was das Debuggen und Loggen angeht. Die einen sind der Meinung das die Anwendung ausführen und Loggen reicht, die anderen gehören eher zu den Leuten die gerne Debuggen.
+Es gibt zwei Philosophien was das Debuggen und Loggen angeht. Die einen sind der Meinung das die Anwendung Ausführen und Loggen reicht, die anderen gehören eher zu den Leuten die gerne Debuggen.
 
-Es gibt hierbei wie so oft kein richtig und kein falsch und man kann an `Prox` mit beiden Arbeiten!
+Es gibt hierbei - wie so oft - kein richtig und kein falsch und man kann an `Prox` mit beiden Arbeiten!
 
-Wenn man den Code am nächsten zur Produktionsumgebung ausführen möchte, dann sollte man in den jeweiligen Repositories die **Local usage with docker**-Abschnitte befolgen.
+Wenn man den Code am nächsten zur Produktionsumgebung ausführen möchte, dann sollte man in den jeweiligen Repositories in der README die **Local usage with docker**-Abschnitte befolgen.
 
-Wenn man dagegen den Code gerne erstmal in der IDE/im Debugger starten möchte, dann bitte in den jeweiligen Repositories die **Local usage in IntelliJ IDEA**-Abschnitte befolgen.
+Wenn man dagegen den Code gerne erstmal in der IDE/im Debugger starten möchte, dann bitte in den jeweiligen Repositories in der README die **Local usage in IntelliJ IDEA**-Abschnitte befolgen.
 
-Umabhängig davon, bitte in den jeweiligen Repositories die Anweisungen unter **Installation** beachten und ausführen!
+Umabhängig davon, bitte in den jeweiligen Repositories die Anweisungen in der README unter **Installation** beachten und ausführen!
