@@ -1,7 +1,7 @@
 # Menu
 1. Erste Schritte
    1. [Systemvoraussetzungen & Tooling](Systemvoraussetzungen)
-   2. [Mitarbeiten](Mitarbeiten)
+   2. [Mitmachen](Mitmachen)
 2. Architektur
    1. [Home](Home)
    2. [Datenbank-Migration](Datenbank-Migration)
