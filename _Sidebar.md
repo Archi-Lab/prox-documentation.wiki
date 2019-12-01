@@ -1,5 +1,6 @@
 # Menu
 1. Erste Schritte
+   1. [IntelliJ IDEA einrichten](IntelliJ-IDEA-Einrichten)
 2. Architektur
    1. [Home](Home)
    2. [Datenbank-Migration](Datenbank-Migration)
